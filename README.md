@@ -28,9 +28,9 @@ We tested the network in VirtualBox so we could use one computer without buying 
 
 | File | Tool | Use |
 | --- | --- | --- |
-| `README.md` | ChatGPT | Drafted the overview, proposed roles and adapted the student's Russian explanation of the classroom problem into English. |
-| `docs/architecture.md` | ChatGPT | Drew the diagram from VirtualBox settings and edited the student's explanation of the VM roles into English. |
-| `docs/decisions.md` | ChatGPT | Drafted alternatives, asked the student to explain the choices in Russian and expanded the answers into English with technical corrections and trade-offs. |
-| `evidence/README.md` | ChatGPT | Summarized the student's explanation of ping and the firewall fix alongside both test results. |
-| `evidence/windows-to-ubuntu.png` | ChatGPT | Suggested the firewall and ping commands. The student ran them and provided the original screenshot. |
-| `evidence/ubuntu-to-windows.txt` | ChatGPT | Ran hostname, IP address and ping checks over SSH on the team's Ubuntu VM and saved the output. |
+| `README.md` | ChatGPT | Drafted the English overview and suggested team roles. |
+| `docs/architecture.md` | ChatGPT | Drew the network diagram and translated the VM roles. |
+| `docs/decisions.md` | ChatGPT | Expanded student answers into English and added trade-offs. |
+| `evidence/README.md` | ChatGPT | Summarized ping results and the firewall fix. |
+| `evidence/windows-to-ubuntu.png` | ChatGPT | Suggested commands. The student ran them and took the screenshot. |
+| `evidence/ubuntu-to-windows.txt` | ChatGPT | Ran network checks over SSH and saved the output. |
