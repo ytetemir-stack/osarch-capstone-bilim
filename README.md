@@ -31,6 +31,6 @@ Next, we plan to test how students submit files to Ubuntu and verify that their 
 | File | Tool | Use |
 | --- | --- | --- |
 | `README.md` | ChatGPT | Drafted the overview, suggested team roles and translated Temirlan's revised introduction and test summary. |
-| `docs/architecture.md` | ChatGPT | Drew the network diagram and translated Temirlan's description of the network and VM roles. |
+| `docs/architecture.md` | ChatGPT | Drew the diagram and translated Temirlan's description of the network, VM roles and classroom workflow. |
 | `docs/decisions.md` | ChatGPT | Expanded student answers into English and added trade-offs. |
 | `evidence/README.md` | ChatGPT | Temirlan ran both ping tests and took the screenshots. ChatGPT suggested commands and summarized the results. |

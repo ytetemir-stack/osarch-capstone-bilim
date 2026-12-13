@@ -28,9 +28,9 @@ We [tested local connectivity with ping in both directions](../evidence/README.m
 
 The Windows VM represents one of the 15 student PCs. Ubuntu will store submissions. The teacher will use a separate PC to collect them.
 
-1. Students and guests will use standard Windows accounts to limit changes to system settings.
-2. Students will create their projects on Windows and submit them to their assigned folders on Ubuntu.
-3. At the end of the lesson, the reset process will check that submissions succeeded before clearing local profiles. A failed transfer must pause cleanup on the affected PC.
-4. The next group will start with clean profiles. The teacher will still be able to open the previous group's work on Ubuntu.
+1. At the start of each lesson, students will sign in to Windows with standard accounts. These accounts limit which system settings students can change. Open-day guests will have the same restrictions.
+2. Students will complete their assignments on Windows and upload them to their assigned folders on the Ubuntu server.
+3. Before resetting a Windows profile, the system will check that the upload succeeded. If it failed, the reset will pause on that PC to protect the student's local copy.
+4. After a successful upload, students will restart their PCs. The next group will sign in to clean profiles, and the teacher will still have access to the previous group's work on Ubuntu.
 
 Later testing must demonstrate both clean student and guest sign-ins after the reset and continued teacher access to the previous lesson's submissions.
