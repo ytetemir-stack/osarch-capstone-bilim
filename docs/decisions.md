@@ -9,10 +9,10 @@
 
 ## 2. Address assignment for Milestone 1
 
-- **Considered** — Static addresses in both guests or the current VirtualBox DHCP service.
-- **Chose** — Use DHCP for the connectivity milestone and record the observed addresses.
-- **Why** — DHCP assigns the addresses automatically, saving us the work of configuring each VM by hand.
-- **Cost** — An address can change. If the student PCs keep sending files to an old address, submissions can fail. We plan to give Ubuntu a fixed address before setting up file collection.
+- **Considered** — We could set static IP addresses manually on both VMs or let VirtualBox assign them through DHCP.
+- **Chose** — We use DHCP for both Windows and Ubuntu during development.
+- **Why** — We run both VMs on one team member's personal computer. DHCP simplifies the lab setup because VirtualBox assigns each VM an IP address automatically.
+- **Cost** — A DHCP address can change. If Ubuntu's address changes, student PCs using the old address may fail to upload assignments. We plan to give Ubuntu a fixed IP address before setting up file collection.
 
 ## 3. Keep submissions available after a classroom reset
 
