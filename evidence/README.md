@@ -16,4 +16,5 @@ Temirlan Yermukhan ran both ping tests shown below and captured the screenshots.
 **Why test both directions:** A ping from Windows to Ubuntu shows that Windows can reach Ubuntu and get replies. It does not show whether Windows will accept requests started by Ubuntu. Testing both directions gives a better check of the connection.
 
 **What ping does not prove:** A successful ping does not mean that files can be sent. It shows that the computers can communicate over the network, but file transfer needs additional setup. We should try sending a small file to check that it works in practice.
+
 Before repeating the tests, check both DHCP addresses. If Ubuntu's address changes, also check the source address in the Windows Firewall rule.
