@@ -28,6 +28,8 @@ Next, we plan to test how students submit files to Ubuntu and verify that their 
 
 ## AI use
 
+Temirlan explained the three design choices in his own words and ran both ping tests shown in the screenshots. ChatGPT helped turn his explanations into English documentation.
+
 | File | Tool | Use |
 | --- | --- | --- |
 | `README.md` | ChatGPT | Structured the README, drafted the overview and suggested roles. |
