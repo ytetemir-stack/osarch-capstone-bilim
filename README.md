@@ -4,9 +4,9 @@ IFT 103 Operating System Architecture · Variant 5 · Milestone 1
 
 Team **bilim**
 
-Bilim Coding School has 15 computers for students and a separate computer for the teacher. Two people work in the school office. Students can change the desktop wallpaper, modify system settings or install games. Games from untrusted sources may contain malware. We want each group to start class with the same clean setup on every computer.
+Bilim Coding School has 15 computers for students and a separate computer for the teacher. Two people work in the school office. Students can change the desktop wallpaper, modify system settings or install games. Games from untrusted sources may contain malware.
 
-Our goal is to give students and open-day guests a clean Windows profile for each lesson. Students will submit their work to Ubuntu before the reset so the teacher can collect it from one place.
+Our goal is to give students a clean Windows setup at the start of every lesson and offer the same setup to visitors on open days. At the end of each lesson, students will submit their work to the Ubuntu server, where the teacher can collect it. Once they confirm the upload, students will restart their PCs. We plan to configure Windows to restore the original classroom settings on restart.
 
 ## Team
 
