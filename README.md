@@ -22,13 +22,12 @@ Our goal is to give students a clean Windows setup at the start of every lesson 
 - [Architecture decisions](docs/decisions.md)
 - [Connectivity checks and evidence](evidence/README.md)
 
-We set up two virtual machines in VirtualBox on one physical computer, one running Ubuntu Server and the other running Windows 11. This let us test the network without buying extra hardware. We connected the two machines to the same NAT Network and ran ping in both directions. Each machine sent four requests and received four replies, with 0% packet loss.
-
-Next, we plan to test how students submit files to Ubuntu and verify that their work remains available after the Windows profile resets.
+- **Checked so far:** We built a small test lab on one computer with two VirtualBox VMs: Windows 11 (10.0.2.4) and Ubuntu Server (10.0.2.3). Both are on the same NAT Network, 10.0.2.0/24, and they get their addresses automatically. We pinged from each VM to the other. Every time we sent four requests and got four replies, with 0% packet loss. We also checked that each VM can get to the Internet for updates. So the network part of the plan works.
+- **Still to check in class:** The VMs only show that the two systems can talk to each other, so the real classroom setup is still untested. On the school PCs we need to check that student and guest logins start with a clean Windows profile after a reset. We also need to check that students can upload their work to the Ubuntu server. If an upload fails, the reset must wait so nobody loses their files. Finally, we need to check that the work is still on Ubuntu after the reset and that the teacher PC can collect it.
 
 ## AI use
 
-Temirlan explained the three design choices in his own words and ran both ping tests shown in the screenshots. ChatGPT helped turn his explanations into English documentation.
+| `README.md` | Claude | Checked the Milestone 1 text against the brief and shortened it. |
 
 | File | Tool | Use |
 | --- | --- | --- |
