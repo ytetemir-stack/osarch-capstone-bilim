@@ -10,11 +10,11 @@ Our goal is to give students and open-day guests a clean Windows profile for eac
 
 ## Team
 
-| Member | Proposed responsibility |
+| Member | Planned responsibilities |
 | --- | --- |
-| Daiana Imanbayeva | Classroom account requirements, reset workflow, and documentation |
-| Tamerlan Issayev | Windows workstation baseline, student and guest profiles, and Windows testing |
-| Temirlan Yermukhan | Ubuntu server, lab network, and connectivity evidence |
+| Temirlan Yermukhan | Design the network and configure Windows and Ubuntu. Set up submission folders and access rights. Write the Bash and PowerShell scripts for account creation, inventory and scheduled profile resets. |
+| Daiana Imanbayeva | Compare hardware prices in Kazakhstan, document the recommended equipment and prepare the step-by-step setup guide. |
+| Tamerlan Issayev | Test student and guest sign-ins, profile resets and teacher access to submissions. Save screenshots and document fixes in three runbooks. |
 
 ## Milestone 1
 
