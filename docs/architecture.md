@@ -22,7 +22,7 @@ flowchart LR
 
 We connected both VMs on one computer to a VirtualBox NAT Network called `NatNetwork`. VirtualBox assigns their IP addresses automatically through DHCP. Windows and Ubuntu exchange data directly within the `10.0.2.0/24` subnet. They use the NAT gateway at `10.0.2.1` to reach the Internet for updates.
 
-We [tested local connectivity with ping in both directions](../evidence/README.md). We also checked Internet access on each VM separately.
+The [two ping screenshots](../evidence/README.md) document local connectivity between the VMs. The Internet connection shown in the diagram is the intended route for updates.
 
 ## Planned classroom workflow
 

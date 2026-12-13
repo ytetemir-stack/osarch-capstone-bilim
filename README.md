@@ -22,16 +22,21 @@ Our goal is to give students a clean Windows setup at the start of every lesson 
 - [Architecture decisions](docs/decisions.md)
 - [Connectivity checks and evidence](evidence/README.md)
 
-- **Checked so far:** We built a small test lab on one computer with two VirtualBox VMs: Windows 11 (10.0.2.4) and Ubuntu Server (10.0.2.3). Both are on the same NAT Network, 10.0.2.0/24, and they get their addresses automatically. We pinged from each VM to the other. Every time we sent four requests and got four replies, with 0% packet loss. We also checked that each VM can get to the Internet for updates. So the network part of the plan works.
+- **Checked so far:** We ran Windows 11 (`10.0.2.4`) and Ubuntu Server (`10.0.2.3`) on one computer in VirtualBox. Both VMs received their addresses through DHCP on the same NAT Network (`10.0.2.0/24`). The first ping from Ubuntu to Windows timed out. We allowed incoming ICMPv4 echo requests from Ubuntu in Windows Firewall. After that change, both VMs received four replies to four requests (0% packet loss).
 - **Still to check in class:** The VMs only show that the two systems can talk to each other, so the real classroom setup is still untested. On the school PCs we need to check that student and guest logins start with a clean Windows profile after a reset. We also need to check that students can upload their work to the Ubuntu server. If an upload fails, the reset must wait so nobody loses their files. Finally, we need to check that the work is still on Ubuntu after the reset and that the teacher PC can collect it.
+
+## Milestone 1 contributions
+
+Temirlan Yermukhan explained the three design choices in his own words, ran both ping tests and captured the screenshots. Daiana Imanbayeva revised the milestone summary to separate completed tests from planned checks. Tamerlan Issayev compared both screenshots with the results table and documented what the tests show.
 
 ## AI use
 
-| `README.md` | Claude | Checked the Milestone 1 text against the brief and shortened it. |
+ChatGPT helped turn Temirlan's explanations into English documentation.
 
 | File | Tool | Use |
 | --- | --- | --- |
 | `README.md` | ChatGPT | Structured the README, drafted the overview and suggested roles. |
+| `README.md` | Claude | Checked the Milestone 1 text against the brief and shortened it. |
 | `docs/architecture.md` | ChatGPT | Drew the network diagram and drafted the workflow. |
 | `docs/decisions.md` | ChatGPT | Outlined alternatives and helped explain trade-offs. |
 | `evidence/README.md` | ChatGPT | Suggested commands, ran an initial Ubuntu ping and summarized results. |
