@@ -20,7 +20,9 @@ flowchart LR
 | `win11` | Windows 11 | One representative classroom workstation | `10.0.2.4/24` |
 | `ubuntu-server` | Ubuntu Server 26.04.1 LTS | Host for the planned classroom submission folders | `10.0.2.3/24` |
 
-Both VMs connect to the same virtual network on one physical computer. VirtualBox assigns their IP addresses through DHCP. Traffic between the two VMs stays on the shared subnet. The NAT gateway provides access to the Internet for updates. We checked [connectivity in both directions](../evidence/README.md).
+We connected both VMs on one computer to a VirtualBox NAT Network called `NatNetwork`. VirtualBox assigns their IP addresses automatically through DHCP. Windows and Ubuntu exchange data directly within the `10.0.2.0/24` subnet. They use the NAT gateway at `10.0.2.1` to reach the Internet for updates.
+
+We [tested local connectivity with ping in both directions](../evidence/README.md). We also checked Internet access on each VM separately.
 
 ## Planned classroom workflow
 
