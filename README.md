@@ -36,4 +36,4 @@ Temirlan explained the three design choices in his own words and ran both ping t
 | `docs/architecture.md` | ChatGPT | Drew the network diagram and drafted the workflow. |
 | `docs/decisions.md` | ChatGPT | Outlined alternatives and helped explain trade-offs. |
 | `evidence/README.md` | ChatGPT | Suggested commands, ran an initial Ubuntu ping and summarized results. |
-| `evidence/README.md` | Claude | Compared the screenshots with the table and drafted Tamerlan's verification note. |
+| `evidence/README.md` | Claude | Compared the screenshots with the table, drafted Tamerlan's verification note, explained the limits of ping, and corrected and translated his answers. |
