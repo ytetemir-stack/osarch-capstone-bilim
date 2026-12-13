@@ -2,10 +2,10 @@
 
 ## 1. Shared network for the two lab guests
 
-- **Considered** — Per-VM NAT, a host-only network, or a shared NAT Network.
-- **Chose** — Reuse the existing VirtualBox NAT Network `NatNetwork` on `10.0.2.0/24`.
-- **Why** — We wanted the two VMs on our computer to talk to each other and download updates. With ordinary per-VM NAT, the guests are isolated from each other by default. A host-only network would need an extra connection for updates.
-- **Cost** — No extra equipment. A rebuild needs the named NAT Network and both guest adapters attached to it.
+- **Considered** — We compared ordinary NAT, Host-only and NAT Network in VirtualBox.
+- **Chose** — We used the existing NAT Network called `NatNetwork` (`10.0.2.0/24`).
+- **Why** — Windows and Ubuntu can communicate on their own private subnet and use the NAT gateway to download updates. Ordinary NAT isolates the two VMs from each other by default. Host-only lets them communicate but provides no Internet access on its own.
+- **Cost** — We spent 0 KZT on extra equipment. Setting up the lab takes time to connect both virtual adapters to the same network and check that each VM can reach the other.
 
 ## 2. Address assignment for Milestone 1
 
