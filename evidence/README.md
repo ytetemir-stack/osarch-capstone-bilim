@@ -1,6 +1,8 @@
 # Milestone 1 connectivity
 
-Both VMs are attached to VirtualBox `NatNetwork` (`10.0.2.0/24`). The addresses below were observed on 13 December 2026. If a DHCP lease changes, substitute the currently assigned address.
+On 13 December 2026, we tested two VMs on the same VirtualBox NAT Network, `NatNetwork` (`10.0.2.0/24`). Windows 11 used `10.0.2.4` and Ubuntu Server used `10.0.2.3`.
+
+We ran ping in both directions to check that each VM could reach the other. At first, requests from Ubuntu timed out. We added a Windows Firewall rule allowing incoming ICMPv4 echo requests from Ubuntu's address (`10.0.2.3`). After that change, each VM received four replies to four requests, with 0% packet loss.
 
 Temirlan Yermukhan ran both ping tests shown below and captured the screenshots.
 
@@ -9,4 +11,4 @@ Temirlan Yermukhan ran both ping tests shown below and captured the screenshots.
 | Windows → Ubuntu | `win11` | `ping 10.0.2.3` | [4 replies, 0% loss](windows-to-ubuntu.png) |
 | Ubuntu → Windows | `ubuntu-server` | `ping -c 4 10.0.2.4` | [4 replies, 0% loss](ubuntu-to-windows.png) |
 
-We tested both directions because a PC can receive replies to its own ping while blocking requests from the other PC. The first ping from Ubuntu timed out. We allowed incoming ICMPv4 echo requests from `10.0.2.3` in Windows Firewall and repeated the test. Windows answered all four requests. If Ubuntu changes address, check the rule's source address as well.
+Before repeating the tests, check both DHCP addresses. If Ubuntu's address changes, also check the source address in the Windows Firewall rule.
