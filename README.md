@@ -22,13 +22,15 @@ Our goal is to give students a clean Windows setup at the start of every lesson 
 - [Architecture decisions](docs/decisions.md)
 - [Connectivity checks and evidence](evidence/README.md)
 
-We tested the network in VirtualBox so we could use one computer without buying classroom hardware. Windows and Ubuntu each received four replies to four ping requests. Profile reset and file collection are the next features to build and test.
+We set up two virtual machines in VirtualBox on one physical computer, one running Ubuntu Server and the other running Windows 11. This let us test the network without buying extra hardware. We connected the two machines to the same NAT Network and ran ping in both directions. Each machine sent four requests and received four replies, with 0% packet loss.
+
+Next, we plan to test how students submit files to Ubuntu and verify that their work remains available after the Windows profile resets.
 
 ## AI use
 
 | File | Tool | Use |
 | --- | --- | --- |
-| `README.md` | ChatGPT | Drafted the overview, translated Temirlan's revised introduction and suggested team roles. |
+| `README.md` | ChatGPT | Drafted the overview, suggested team roles and translated Temirlan's revised introduction and test summary. |
 | `docs/architecture.md` | ChatGPT | Drew the network diagram and translated the VM roles. |
 | `docs/decisions.md` | ChatGPT | Expanded student answers into English and added trade-offs. |
 | `evidence/README.md` | ChatGPT | Temirlan ran both ping tests and took the screenshots. ChatGPT suggested commands and summarized the results. |
