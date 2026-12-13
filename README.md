@@ -4,7 +4,7 @@ IFT 103 Operating System Architecture · Variant 5 · Milestone 1
 
 Team **bilim**
 
-Bilim Coding School has 15 student PCs in one classroom, one teacher PC and two office staff. Students sometimes install games or change settings, so the next group may start a lesson with a PC that behaves differently.
+Bilim Coding School has 15 computers for students and a separate computer for the teacher. Two people work in the school office. Students can change the desktop wallpaper, modify system settings or install games. Games from untrusted sources may contain malware. We want each group to start class with the same clean setup on every computer.
 
 Our goal is to give students and open-day guests a clean Windows profile for each lesson. Students will submit their work to Ubuntu before the reset so the teacher can collect it from one place.
 
@@ -28,7 +28,7 @@ We tested the network in VirtualBox so we could use one computer without buying 
 
 | File | Tool | Use |
 | --- | --- | --- |
-| `README.md` | ChatGPT | Drafted the English overview and suggested team roles. |
+| `README.md` | ChatGPT | Drafted the overview, translated Temirlan's revised introduction and suggested team roles. |
 | `docs/architecture.md` | ChatGPT | Drew the network diagram and translated the VM roles. |
 | `docs/decisions.md` | ChatGPT | Expanded student answers into English and added trade-offs. |
 | `evidence/README.md` | ChatGPT | Temirlan ran both ping tests and took the screenshots. ChatGPT suggested commands and summarized the results. |
