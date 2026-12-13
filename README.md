@@ -31,6 +31,4 @@ We tested the network in VirtualBox so we could use one computer without buying 
 | `README.md` | ChatGPT | Drafted the English overview and suggested team roles. |
 | `docs/architecture.md` | ChatGPT | Drew the network diagram and translated the VM roles. |
 | `docs/decisions.md` | ChatGPT | Expanded student answers into English and added trade-offs. |
-| `evidence/README.md` | ChatGPT | Summarized ping results and the firewall fix. |
-| `evidence/windows-to-ubuntu.png` | ChatGPT | Suggested commands. The student ran them and took the screenshot. |
-| `evidence/ubuntu-to-windows.png` | ChatGPT | Suggested SSH and ping commands. The student ran them and took the screenshot. |
+| `evidence/README.md` | ChatGPT | Suggested SSH, firewall and ping commands and summarized the results. |

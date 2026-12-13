@@ -2,6 +2,8 @@
 
 Both VMs are attached to VirtualBox `NatNetwork` (`10.0.2.0/24`). The addresses below were observed on 13 December 2026. If a DHCP lease changes, substitute the currently assigned address.
 
+Temirlan Yermukhan ran both ping tests shown below and captured the screenshots.
+
 | Direction | Run inside | Command | Result |
 | --- | --- | --- | --- |
 | Windows → Ubuntu | `win11` | `ping 10.0.2.3` | [4 replies, 0% loss](windows-to-ubuntu.png) |
