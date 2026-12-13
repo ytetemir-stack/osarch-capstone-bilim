@@ -16,7 +16,7 @@
 
 ## 3. Keep submissions available after a classroom reset
 
-- **Considered** — Collect work from each PC before cleanup, or collect centrally from per-station folders on the Ubuntu server.
-- **Chose** — Plan for one submission folder per student PC on Ubuntu, with teacher access to all 15 folders.
-- **Why** — Resetting a Windows profile can erase a project saved on the desktop. Submitting it to Ubuntu first keeps the work available after the reset and lets the teacher collect it from one place.
-- **Cost** — Requires configuring and testing folder permissions and server availability. The reset procedure must account for a failed submission so local work can be recovered before cleanup.
+- **Considered** — We could keep assignments on each student's Windows PC or store them on an Ubuntu server that the teacher can access.
+- **Chose** — We will create one submission folder on Ubuntu for each of the 15 student PCs. The teacher will have access to all 15 folders.
+- **Why** — Submitted work will remain on the server after Windows profiles are reset. The teacher can collect all assignments from one place without visiting each PC.
+- **Cost** — We need to set up and test folder permissions. Before resetting a profile, the system must check that the server is reachable and the upload succeeded. If either check fails, the reset must wait to protect the local copy.
