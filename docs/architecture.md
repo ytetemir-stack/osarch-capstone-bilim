@@ -20,15 +20,15 @@ flowchart LR
 | `win11` | Windows 11 | One representative classroom workstation | `10.0.2.4/24` |
 | `ubuntu-server` | Ubuntu Server 26.04.1 LTS | Host for the planned classroom submission folders | `10.0.2.3/24` |
 
-Both virtual machines use the existing VirtualBox `NatNetwork` and receive addresses through its DHCP server. The shared subnet lets the two guests reach each other directly and provides outbound access for updates. Check the current leases before repeating the tests. See [connectivity evidence](../evidence/README.md) for the actual results.
+Both VMs connect to the same virtual network on one physical computer. VirtualBox assigns their IP addresses through DHCP. Traffic between the two VMs stays on the shared subnet. The NAT gateway provides access to the Internet for updates. We checked [connectivity in both directions](../evidence/README.md).
 
 ## Planned classroom workflow
 
-The lab models one of the school's 15 student PCs. In the classroom, the teacher uses a separate Windows PC and the office staff are outside the classroom workflow.
+The Windows VM represents one of the 15 student PCs. Ubuntu will store submissions. The teacher will use a separate PC to collect them.
 
-1. During a lesson, student and guest accounts run with standard-user permissions on the Windows PCs.
-2. Before cleanup, students save work to their assigned folders on the Ubuntu server. The teacher collects work from those folders using a separate teacher account. Guests use a clean local workspace.
-3. A controlled end-of-lesson action clears disposable profiles. If a machine-wide change or failure leaves a workstation out of baseline, restore the managed workstation image.
-4. The next class signs in to clean profiles. Submitted files remain on the server.
+1. Students and guests will use standard Windows accounts to limit changes to system settings.
+2. Students will create their projects on Windows and submit them to their assigned folders on Ubuntu.
+3. At the end of the lesson, the reset process will check that submissions succeeded before clearing local profiles. A failed transfer must pause cleanup on the affected PC.
+4. The next group will start with clean profiles. The teacher will still be able to open the previous group's work on Ubuntu.
 
 Later testing must demonstrate both clean student and guest sign-ins after the reset and continued teacher access to the previous lesson's submissions.

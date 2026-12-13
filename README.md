@@ -4,7 +4,9 @@ IFT 103 Operating System Architecture · Variant 5 · Milestone 1
 
 Team **bilim**
 
-Bilim Coding School has 15 student PCs in one classroom, one teacher PC, and two office staff. Students and open-day guests need accounts that reset after each lesson. The teacher needs to collect work from every student PC before a reset.
+Bilim Coding School has 15 student PCs in one classroom, one teacher PC and two office staff. Students sometimes install games or change settings, so the next group may start a lesson with a PC that behaves differently.
+
+Our goal is to give students and open-day guests a clean Windows profile for each lesson. Students will submit their work to Ubuntu before the reset so the teacher can collect it from one place.
 
 ## Team
 
@@ -20,15 +22,15 @@ Bilim Coding School has 15 student PCs in one classroom, one teacher PC, and two
 - [Architecture decisions](docs/decisions.md)
 - [Connectivity checks and evidence](evidence/README.md)
 
-The lab uses two VirtualBox guests on the same NAT Network. Milestone 1 covers the network and its verification. Account reset and file collection are planned for later implementation.
+We tested the network in VirtualBox so we could use one computer without buying classroom hardware. Windows and Ubuntu each received four replies to four ping requests. Profile reset and file collection are the next features to build and test.
 
 ## AI use
 
 | File | Tool | Use |
 | --- | --- | --- |
-| `README.md` | ChatGPT | Drafted the overview and proposed a team split for review. |
-| `docs/architecture.md` | ChatGPT | Drafted the diagram from inspected VirtualBox settings and the course brief. |
-| `docs/decisions.md` | ChatGPT | Drafted options and trade-offs for the team to review. |
-| `evidence/README.md` | ChatGPT | Documented the test commands, firewall change and results. |
+| `README.md` | ChatGPT | Drafted the overview, proposed roles and adapted the student's Russian explanation of the classroom problem into English. |
+| `docs/architecture.md` | ChatGPT | Drew the diagram from VirtualBox settings and edited the student's explanation of the VM roles into English. |
+| `docs/decisions.md` | ChatGPT | Drafted alternatives, asked the student to explain the choices in Russian and expanded the answers into English with technical corrections and trade-offs. |
+| `evidence/README.md` | ChatGPT | Summarized the student's explanation of ping and the firewall fix alongside both test results. |
 | `evidence/windows-to-ubuntu.png` | ChatGPT | Suggested the firewall and ping commands. The student ran them and provided the original screenshot. |
 | `evidence/ubuntu-to-windows.txt` | ChatGPT | Ran hostname, IP address and ping checks over SSH on the team's Ubuntu VM and saved the output. |
