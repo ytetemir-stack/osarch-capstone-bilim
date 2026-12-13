@@ -29,4 +29,6 @@ The lab uses two VirtualBox guests on the same NAT Network. Milestone 1 covers t
 | `README.md` | ChatGPT | Drafted the overview and proposed a team split for review. |
 | `docs/architecture.md` | ChatGPT | Drafted the diagram from inspected VirtualBox settings and the course brief. |
 | `docs/decisions.md` | ChatGPT | Drafted options and trade-offs for the team to review. |
-| `evidence/README.md` | ChatGPT | Documented how to repeat the two connectivity checks. |
+| `evidence/README.md` | ChatGPT | Documented the test commands, firewall change and results. |
+| `evidence/windows-to-ubuntu.png` | ChatGPT | Suggested the firewall and ping commands. The student ran them and provided the original screenshot. |
+| `evidence/ubuntu-to-windows.txt` | ChatGPT | Ran hostname, IP address and ping checks over SSH on the team's Ubuntu VM and saved the output. |

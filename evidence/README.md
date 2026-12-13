@@ -4,7 +4,7 @@ Both VMs are attached to VirtualBox `NatNetwork` (`10.0.2.0/24`). The addresses 
 
 | Direction | Run inside | Command | Result |
 | --- | --- | --- | --- |
-| Windows → Ubuntu | `win11` | `ping -n 4 10.0.2.3` | Pending guest test |
-| Ubuntu → Windows | `ubuntu-server` | `ping -n -c 4 -W 2 10.0.2.4` | 4 sent, 0 received on the initial test. Ubuntu resolved the Windows adapter on the local subnet. Successful retest pending. |
+| Windows → Ubuntu | `win11` | `ping 10.0.2.3` | [4 replies, 0% loss](windows-to-ubuntu.png) |
+| Ubuntu → Windows | `ubuntu-server` | `ping -n -c 4 -W 2 10.0.2.4` | [4 replies, 0% loss](ubuntu-to-windows.txt) |
 
-Use the packet summary from each guest to verify that it received replies. Save the terminal output or a screenshot here for each successful direction.
+The first Ubuntu test timed out. After adding a Windows Firewall rule allowing inbound ICMPv4 echo requests from `10.0.2.3`, the same test received all four replies. If Ubuntu changes address, check the rule's source address as well.
