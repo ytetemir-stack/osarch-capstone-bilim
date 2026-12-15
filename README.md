@@ -18,7 +18,7 @@ Our goal is to give students a clean Windows setup at the start of every lesson 
 
 ## Milestone 2 · 27 December 2026
 
-The lab scripts cover employee onboarding and hardware inventory. The two-VM acceptance test, equipment quotes and independent review are pending. See the [build log](BUILD-LOG.md), [hardware worksheet](docs/hardware-standard.md) and [design choices](docs/decisions.md).
+The [inventory CSV](evidence/inventory.csv) lists both virtual machines using their VirtualBox settings. The live employee test, equipment quotes and independent review are pending. See the [build log](BUILD-LOG.md), [hardware worksheet](docs/hardware-standard.md) and [design choices](docs/decisions.md).
 
 ### Run from the Windows 11 guest
 
@@ -49,11 +49,31 @@ Run the same command twice. The second run may prompt for administrator authenti
 
 PowerShell uses the Windows LocalAccounts module and NTFS permissions. Bash uses Ubuntu's local account tools and file modes. Both accounts are ordinary staff accounts. Classroom reset and submission collection are separate work.
 
-### Collect one CSV
+### Verify the repeat run in one command
+
+For a live demonstration, use the following command with a fresh ID instead of running the creation command manually twice. It creates the lab accounts and keeps them for inspection.
 
 ```powershell
-.\scripts\powershell\Get-BilimInventory.ps1 -Ubuntu $server -OutputPath .\evidence\inventory.csv
-Import-Csv .\evidence\inventory.csv | Format-Table -AutoSize
+.\scripts\powershell\Test-BilimEmployee.ps1 -StaffId demo02 -Ubuntu $server
+```
+
+The test calls the onboarding script twice. It compares the Windows SID and Linux UID, checks both staff groups and folder permissions, and verifies that a temporary Windows file survives. It removes its own test file. Record both rows and the final PASS line for the build log only after the checks succeed.
+
+### Collect one CSV
+
+From the **physical Windows host** with VirtualBox installed, run this command from the repository root to reproduce the committed report. Both VMs can be powered off.
+
+```powershell
+.\scripts\powershell\Get-BilimInventory.ps1 -FromVirtualBox -OutputPath .\evidence\inventory.csv
+```
+
+This mode reports the configured OS profile, vCPU count, allocated RAM and total virtual disk capacity. Windows has 64 + 1 GiB and Ubuntu has 25 + 1 + 1 + 1 GiB. The collector skips optical media and counts each attached disk once, including when a snapshot is active.
+
+From **inside win11**, use the following commands to collect live OS information for comparison. This writes a separate report.
+
+```powershell
+.\scripts\powershell\Get-BilimInventory.ps1 -Ubuntu $server -OutputPath .\evidence\inventory-live.csv
+Import-Csv .\evidence\inventory-live.csv | Format-Table -AutoSize
 ```
 
 PowerShell reads Windows CIM data and runs the Bash collector on Ubuntu over SSH. Bash queries Linux tools and uses Python 3 to encode one JSON record. PowerShell writes both rows to one UTF-8 CSV. RAM means memory visible to the OS. Disk means total capacity of attached disks, including the extra lab disks. Both use GiB. Run again and confirm exactly two rows, one for each VM. Review the file before committing it.
@@ -86,7 +106,9 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `README.md` (M2) | ChatGPT | Wrote setup, commands and verification steps. |
 | `scripts/powershell/New-BilimEmployee.ps1` | ChatGPT | Drafted the two-node workflow and Windows permissions. |
 | `scripts/bash/new-employee.sh` | ChatGPT | Drafted Linux account, group and home setup. |
-| `scripts/powershell/Get-BilimInventory.ps1` | ChatGPT | Implemented CIM collection and the combined CSV, tested repeat writes. |
+| `scripts/powershell/Test-BilimEmployee.ps1` | ChatGPT | Wrote the repeat-run checks and tested with simulated accounts. |
+| `scripts/powershell/Get-BilimInventory.ps1` | ChatGPT | Implemented live and VirtualBox collection and tested repeat writes. |
+| `evidence/inventory.csv` | ChatGPT | Ran the collector against the two VirtualBox configurations. |
 | `scripts/bash/inventory.sh` | ChatGPT | Implemented and ran the Linux collector. |
 | `docs/decisions.md` (M2) | ChatGPT | Drafted the onboarding and inventory decisions for review. |
 | `docs/hardware-standard.md` | ChatGPT | Prepared the comparison worksheet. |

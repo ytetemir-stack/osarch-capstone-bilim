@@ -31,6 +31,6 @@
 ## 5. One inventory report
 
 - **Considered** — Copy two separate reports by hand or collect both in one command.
-- **Chose** — Use Windows CIM and Linux system tools, then export one two-row CSV in PowerShell.
+- **Chose** — Use PowerShell to write one two-row CSV. Collect allocated hardware from VirtualBox for the equipment baseline. Use Windows CIM and Linux system tools when comparing what each running guest sees.
 - **Why** — One set of columns and GiB units makes the machines comparable. Replacing the CSV after both records pass validation prevents duplicate rows on a rerun.
-- **Cost** — Ubuntu needs SSH and Python 3. If a node is unavailable, the operator must resolve the issue and rerun the collector. The previous CSV can be stale.
+- **Cost** — VirtualBox reports configured OS profiles and allocated RAM. Confirm the installed versions and usable memory with the live collector, which needs SSH and Python 3 on Ubuntu. If a node is unavailable, the previous CSV can be stale.
