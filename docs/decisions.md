@@ -20,3 +20,17 @@
 - **Chose** — We will create one submission folder on Ubuntu for each of the 15 student PCs. The teacher will have access to all 15 folders.
 - **Why** — Submitted work will remain on the server after Windows profiles are reset. The teacher can collect all assignments from one place without visiting each PC.
 - **Cost** — We need to set up and test folder permissions. Before resetting a profile, the system must check that the server is reachable and the upload succeeded. If either check fails, the reset must wait to protect the local copy.
+
+## 4. One staff ID on both nodes
+
+- **Considered** — Two manual account setups or one PowerShell command that calls Bash over SSH.
+- **Chose** — Start on the Windows guest, configure Ubuntu first, then use Windows LocalAccounts. Use the same prefixed ID and separate passwords.
+- **Why** — One input reduces spelling errors. The scripts check for an existing managed account before creating it. Reusing an ID after a partial run lets the operator finish the missing steps.
+- **Cost** — Requires an SSH login, sudo and a Windows administrator. The two operating systems keep separate credentials. A failed second step may leave the first account in place until a retry.
+
+## 5. One inventory report
+
+- **Considered** — Copy two separate reports by hand or collect both in one command.
+- **Chose** — Use Windows CIM and Linux system tools, then export one two-row CSV in PowerShell.
+- **Why** — One set of columns and GiB units makes the machines comparable. Replacing the CSV after both records pass validation prevents duplicate rows on a rerun.
+- **Cost** — Ubuntu needs SSH and Python 3. If a node is unavailable, the operator must resolve the issue and rerun the collector. The previous CSV can be stale.

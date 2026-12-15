@@ -1,6 +1,6 @@
 # Bilim Coding School
 
-IFT 103 Operating System Architecture · Variant 5 · Milestone 1
+IFT 103 Operating System Architecture · Variant 5 · Milestones 1 and 2
 
 Team **bilim**
 
@@ -15,6 +15,48 @@ Our goal is to give students a clean Windows setup at the start of every lesson 
 | Temirlan Yermukhan | Design the network and configure Windows and Ubuntu. Set up submission folders and access rights. Write the Bash and PowerShell scripts for account creation, inventory and scheduled profile resets. |
 | Daiana Imanbayeva | Compare hardware prices in Kazakhstan, document the recommended equipment and prepare the step-by-step setup guide. |
 | Tamerlan Issayev | Test student and guest sign-ins, profile resets and teacher access to submissions. Save screenshots and document fixes in three runbooks. |
+
+## Milestone 2 · 27 December 2026
+
+The lab scripts cover employee onboarding and hardware inventory. The two-VM acceptance test, equipment quotes and independent review are pending. See the [build log](BUILD-LOG.md), [hardware worksheet](docs/hardware-standard.md) and [design choices](docs/decisions.md).
+
+### Run from the Windows 11 guest
+
+Use an administrator account in the **win11 VM**. Open 64-bit Windows PowerShell 5.1 in the extracted repository root. Check the current Ubuntu address with `ip -br -4 addr` on Ubuntu. Both guests must use the same NAT Network. The example uses the Ubuntu administrator `tima` with SSH access and sudo privileges. The guest connects to Ubuntu directly on port 22. Replace the address below if its lease has changed.
+
+```powershell
+$server = 'tima@10.0.2.3'
+Get-Command ssh.exe, scp.exe
+ssh $server hostname
+```
+
+On first connection, compare the SSH host key fingerprint with the corresponding public key on Ubuntu (for example, `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`). If the guest lacks SSH access, configure it before running the demo. The host's existing SSH key and localhost port forwarding belong to the host.
+
+### Create one employee on both nodes
+
+```powershell
+.\scripts\powershell\New-BilimEmployee.ps1 -StaffId demo01 -Ubuntu $server
+```
+
+Choose a fresh lab ID of 2–13 lowercase letters or digits starting with a letter. PowerShell copies the Bash script to Ubuntu with SCP, runs it via SSH, then creates the Windows account. Enter SSH and sudo credentials when prompted. Set separate initial passwords for the employee on each OS. Do not put passwords in commands, files or screenshots.
+
+Run the same command twice. The second run may prompt for administrator authentication again. The employee passwords, account IDs and existing files should be preserved. If one side fails, resolve the reported issue and rerun the same ID. A completed Ubuntu account can be reused if the Windows stage failed.
+
+| Node | Expected account | Staff group | Private folder |
+| --- | --- | --- | --- |
+| Ubuntu | `bilim-demo01` | `bilim-staff` | `/home/bilim-demo01` (0700) |
+| Windows | `bilim-demo01` | `Bilim-Staff` | `C:\BilimStaff\bilim-demo01` (employee, administrators and SYSTEM) |
+
+PowerShell uses the Windows LocalAccounts module and NTFS permissions. Bash uses Ubuntu's local account tools and file modes. Both accounts are ordinary staff accounts. Classroom reset and submission collection are separate work.
+
+### Collect one CSV
+
+```powershell
+.\scripts\powershell\Get-BilimInventory.ps1 -Ubuntu $server -OutputPath .\evidence\inventory.csv
+Import-Csv .\evidence\inventory.csv | Format-Table -AutoSize
+```
+
+PowerShell reads Windows CIM data and runs the Bash collector on Ubuntu over SSH. Bash queries Linux tools and uses Python 3 to encode one JSON record. PowerShell writes both rows to one UTF-8 CSV. RAM means memory visible to the OS. Disk means total capacity of attached disks, including the extra lab disks. Both use GiB. Run again and confirm exactly two rows, one for each VM. Review the file before committing it.
 
 ## Milestone 1
 
@@ -41,3 +83,11 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `docs/decisions.md` | ChatGPT | Outlined alternatives and helped explain trade-offs. |
 | `evidence/README.md` | ChatGPT | Suggested commands, ran an initial Ubuntu ping and summarized results. |
 | `evidence/README.md` | Claude | Compared the screenshots with the table, drafted Tamerlan's verification note, explained the limits of ping, and corrected and translated his answers. |
+| `README.md` (M2) | ChatGPT | Wrote setup, commands and verification steps. |
+| `scripts/powershell/New-BilimEmployee.ps1` | ChatGPT | Drafted the two-node workflow and Windows permissions. |
+| `scripts/bash/new-employee.sh` | ChatGPT | Drafted Linux account, group and home setup. |
+| `scripts/powershell/Get-BilimInventory.ps1` | ChatGPT | Implemented CIM collection and the combined CSV, tested repeat writes. |
+| `scripts/bash/inventory.sh` | ChatGPT | Implemented and ran the Linux collector. |
+| `docs/decisions.md` (M2) | ChatGPT | Drafted the onboarding and inventory decisions for review. |
+| `docs/hardware-standard.md` | ChatGPT | Prepared the comparison worksheet. |
+| `BUILD-LOG.md` | ChatGPT | Summarized commits and recorded the scope of the tests. |
