@@ -103,15 +103,17 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `docs/decisions.md` | ChatGPT | Outlined alternatives and helped explain trade-offs. |
 | `evidence/README.md` | ChatGPT | Suggested commands, ran an initial Ubuntu ping and summarized results. |
 | `evidence/README.md` | Claude | Compared the screenshots with the table, drafted Tamerlan's verification note, explained the limits of ping, and corrected and translated his answers. |
-| `README.md` (M2) | ChatGPT | Wrote setup, commands and verification steps. |
-| `scripts/powershell/New-BilimEmployee.ps1` | ChatGPT | Drafted the two-node workflow and Windows permissions. |
-| `scripts/bash/new-employee.sh` | ChatGPT | Drafted Linux account, group and home setup. |
-| `scripts/powershell/Test-BilimEmployee.ps1` | ChatGPT | Wrote the repeat-run checks and tested with simulated accounts. |
-| `scripts/powershell/Get-BilimInventory.ps1` | ChatGPT | Implemented live and VirtualBox collection and tested repeat writes. |
-| `evidence/inventory.csv` | ChatGPT | Ran the collector against the two VirtualBox configurations. |
-| `scripts/bash/inventory.sh` | ChatGPT | Implemented and ran the Linux collector. |
-| `docs/decisions.md` (M2) | ChatGPT | Drafted the onboarding and inventory decisions for review. |
-| `docs/hardware-standard.md` | ChatGPT | Prepared the comparison worksheet. |
+| `README.md` (M2) | ChatGPT Codex | Wrote setup, commands and verification steps. |
+| `scripts/powershell/New-BilimEmployee.ps1` | ChatGPT Codex | Drafted the two-node workflow and Windows permissions. |
+| `scripts/bash/new-employee.sh` | ChatGPT Codex | Drafted Linux account, group and home setup. |
+| `scripts/powershell/Test-BilimEmployee.ps1` | ChatGPT Codex | Wrote the repeat-run checks and tested with simulated accounts. |
+| `scripts/powershell/Get-BilimInventory.ps1` | ChatGPT Codex | Implemented live and VirtualBox collection and tested repeat writes. |
+| `evidence/inventory.csv` | ChatGPT Codex | Ran the collector against the two VirtualBox configurations. |
+| `scripts/bash/inventory.sh` | ChatGPT Codex | Implemented and ran the Linux collector. |
+| `docs/decisions.md` (M2) | ChatGPT Codex | Drafted the onboarding and inventory decisions for review. |
+| `docs/hardware-standard.md` | ChatGPT Codex | Prepared the comparison worksheet. |
 | `evidence/README.md` (M2) | Claude | Started the `demo02` test in the VM, copied the live CSV and drafted the Milestone 2 section. |
-| `BUILD-LOG.md` | ChatGPT | Summarized commits and recorded the scope of the tests. |
+| `BUILD-LOG.md` | ChatGPT Codex | Summarized commits and recorded the scope of the tests. |
 | `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test and updated the milestone status. |
+| `scripts/bash/new-employee.sh`, `scripts/bash/inventory.sh` | Claude | Reviewed both scripts and ran them in a separate Ubuntu test machine (create, repeat run, refusal of an unrelated account, JSON output). No code was changed. |
+| `evidence/inventory-live.csv` | Claude | Copied the CSV that a team member collected in `win11` into the repository and checked that its SHA-256 hash matched. |
