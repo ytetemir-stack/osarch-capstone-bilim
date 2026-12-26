@@ -18,3 +18,25 @@ Temirlan Yermukhan ran both ping tests shown below and captured the screenshots.
 **What ping does not prove:** A successful ping does not mean that files can be sent. It shows that the computers can communicate over the network, but file transfer needs additional setup. We should try sending a small file to check that it works in practice.
 
 Before repeating the tests, check both DHCP addresses. If Ubuntu's address changes, also check the source address in the Windows Firewall rule.
+
+# Milestone 2 onboarding and live inventory
+
+Recorded on 27 December 2026. The clock in the `win11` VM showed the evening of 26 December. The commands ran inside `win11` in Windows PowerShell 5.1.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Repeat run for `demo02` | `.\scripts\powershell\Test-BilimEmployee.ps1 -StaffId demo02 -Ubuntu tima@10.0.2.3` | [PASS](test-demo02-pass.png) |
+| Live inventory | `.\scripts\powershell\Get-BilimInventory.ps1 -Ubuntu tima@10.0.2.3 -OutputPath .\evidence\inventory-live.csv` | [Two rows, one per VM](inventory-live.csv) |
+
+**Repeat run:** `bilim-demo02` already existed when this test ran. The test called the onboarding script twice. The Windows SID (ending in `-1003`) and the Ubuntu UID (`1001`) stayed the same. The screenshot also shows the `bilim-staff` group, mode `700` on `/home/bilim-demo02` and the permissions on `C:\BilimStaff\bilim-demo02`.
+
+**Live inventory compared with [the VirtualBox settings](inventory.csv):**
+
+| VM | RAM, live / allocated (GiB) | Disk, live / allocated (GiB) |
+| --- | --- | --- |
+| `win11` | 7.98 / 8 | 64.99 / 65 |
+| `ubuntu-server` | 1.6 / 2 | 28.0 / 28 |
+
+The live report shows the memory visible to each OS, which is lower than the memory allocated in VirtualBox.
+
+**AI use:** Claude started the `demo02` test in the VM, copied the live CSV to this repository, checked that its SHA-256 hash matched the original and drafted this section. A team member entered the passwords and took the screenshot. The live inventory was collected by a team member before that.
