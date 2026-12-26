@@ -18,7 +18,7 @@ Our goal is to give students a clean Windows setup at the start of every lesson 
 
 ## Milestone 2 · 27 December 2026
 
-The [inventory CSV](evidence/inventory.csv) lists both virtual machines using their VirtualBox settings. The live employee test, equipment quotes and independent review are pending. See the [build log](BUILD-LOG.md), [hardware worksheet](docs/hardware-standard.md) and [design choices](docs/decisions.md).
+The [inventory CSV](evidence/inventory.csv) lists both virtual machines using their VirtualBox settings. The live employee test for `demo02` passed on 27 December, and the [live inventory](evidence/inventory-live.csv) covers both VMs. See the [evidence](evidence/README.md). Equipment quotes and independent review are pending. See the [build log](BUILD-LOG.md), [hardware worksheet](docs/hardware-standard.md) and [design choices](docs/decisions.md).
 
 ### Run from the Windows 11 guest
 
@@ -112,4 +112,6 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `scripts/bash/inventory.sh` | ChatGPT | Implemented and ran the Linux collector. |
 | `docs/decisions.md` (M2) | ChatGPT | Drafted the onboarding and inventory decisions for review. |
 | `docs/hardware-standard.md` | ChatGPT | Prepared the comparison worksheet. |
+| `evidence/README.md` (M2) | Claude | Started the `demo02` test in the VM, copied the live CSV and drafted the Milestone 2 section. |
 | `BUILD-LOG.md` | ChatGPT | Summarized commits and recorded the scope of the tests. |
+| `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test and updated the milestone status. |
