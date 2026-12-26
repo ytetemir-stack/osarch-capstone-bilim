@@ -24,6 +24,12 @@ The [inventory CSV](evidence/inventory.csv) lists both virtual machines using th
 
 Use an administrator account in the **win11 VM**. Open 64-bit Windows PowerShell 5.1 in the extracted repository root. Check the current Ubuntu address with `ip -br -4 addr` on Ubuntu. Both guests must use the same NAT Network. The example uses the Ubuntu administrator `tima` with SSH access and sudo privileges. The guest connects to Ubuntu directly on port 22. Replace the address below if its lease has changed.
 
+If PowerShell reports that running scripts is disabled on this system, run this command first. It allows scripts only in the current window, so close the window when you finish.
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
 ```powershell
 $server = 'tima@10.0.2.3'
 Get-Command ssh.exe, scp.exe
@@ -114,6 +120,6 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `docs/hardware-standard.md` | ChatGPT Codex | Prepared the comparison worksheet. |
 | `evidence/README.md` (M2) | Claude | Started the `demo02` test in the VM, copied the live CSV and drafted the Milestone 2 section. |
 | `BUILD-LOG.md` | ChatGPT Codex | Summarized commits and recorded the scope of the tests. |
-| `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test and updated the milestone status. |
+| `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test, updated the milestone status and added the note about running scripts. |
 | `scripts/bash/new-employee.sh`, `scripts/bash/inventory.sh` | Claude | Reviewed both scripts and ran them in a separate Ubuntu test machine (create, repeat run, refusal of an unrelated account, JSON output). No code was changed. |
 | `evidence/inventory-live.csv` | Claude | Copied the CSV that a team member collected in `win11` into the repository and checked that its SHA-256 hash matched. |
