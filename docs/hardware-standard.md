@@ -6,10 +6,10 @@ Recommended equipment for one classroom of 15 student PCs, one teacher PC, two o
 
 | Role | Quantity | CPU, RAM, disk and OS | Why these specifications fit |
 | --- | ---: | --- | --- |
-| Student workstation | 15 | 6-core Intel Core i5-12400, 16 GB DDR4, 512 GB NVMe SSD, Windows 11 Pro | An IDE, browser and local program can run together. We chose 16 GB to give them more room than 8 GB. The SSD helps load projects and Windows 11 Pro supports Group Policy for classroom restrictions. |
-| Teacher workstation | 1 | Same as the student workstation | The teacher can demonstrate the same software on the same hardware as students. One Windows image makes classroom issues easier to reproduce. |
-| Office workstation | 2 | Same as the student workstation | Each employee gets a PC. A cheaper model could handle email and documents, but one model lets us share spare parts and drivers across both rooms. |
-| Ubuntu server | 1 | 6-core Intel Core i5-12400, 16 GB DDR4, 512 GB NVMe SSD and 512 GB SATA SSD in a software mirror (RAID 1), Ubuntu Server 26.04 LTS | Students run code locally, so the server mainly receives small files from 15 seats. Mirroring protects against one drive failing. Deletions affect both copies, so separate backups are essential. |
+| Student workstation | 15 | 6-core Intel Core i5-12400, 16 GB DDR4, 512 GB NVMe SSD, Windows 11 Pro | Students use an IDE and a browser together, so we chose 16 GB of RAM. The NVMe SSD should help Windows start quickly and reduce disk delays during the planned reset after each lesson. Windows 11 Pro has Group Policy, which lets us limit what students can change. |
+| Teacher workstation | 1 | Same as the student workstation | The teacher can show the same software in the same environment as the students and collect their work from the server. One model also means one set of drivers and spare parts. |
+| Office workstation | 2 | Same as the student workstation | Office work needs less power than this, so these PCs cost more than strictly necessary. We still use one model because any PC can replace another and maintenance is simpler. |
+| Ubuntu server | 1 | 6-core Intel Core i5-12400, 16 GB DDR4, 512 GB NVMe SSD and 512 GB SATA SSD in a software mirror (RAID 1), Ubuntu Server 26.04 LTS | We expect about 15 small submissions per lesson, which a desktop PC should handle. RAID 1 preserves a copy if one disk fails, but a deleted file disappears from both disks, so separate backups are still needed. Ubuntu Server 26.04 LTS is free and matches our lab VM. |
 
 ## Server capacity
 
@@ -56,8 +56,8 @@ Windows licences, monitors and keyboard sets cover the 18 Windows PCs. The serve
 ## Alternative considered
 
 - **Option** — a dedicated server, the [HPE ProLiant MicroServer Gen10 Plus v2 (P54654-421)](https://tookz.kz/servers/server/hpe-p54654-421/), listed at 641 009 KZT on tookz.kz on 2026-12-27.
-- **Reason for choosing the PC** — The HPE was out of stock and its listed price was 315 615 KZT above the proposed mirrored PC. For one classroom, the PC also has the advantage of sharing replacement parts with workstations.
-- **When to switch** — Reconsider dedicated hardware if several classes upload at once or the school needs remote management during an OS failure. Compare storage and recovery options before purchasing.
+- **Reason for choosing the PC** — The HPE was out of stock on 27 December. At 641 009 KZT it cost 315 615 KZT more than our 325 394 KZT server. For one 15-seat class, the desktop can handle file collection and share spare parts with classroom PCs.
+- **When to switch** — Reconsider dedicated hardware if the school adds classrooms, stores large media files or needs remote management during an OS failure. Compare storage capacity and recovery options before purchasing.
 
 ## Open questions
 

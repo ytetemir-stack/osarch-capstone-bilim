@@ -117,7 +117,7 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `evidence/inventory.csv` | ChatGPT Codex | Ran the collector against the two VirtualBox configurations. |
 | `scripts/bash/inventory.sh` | ChatGPT Codex | Implemented and ran the Linux collector. |
 | `docs/decisions.md` (M2) | ChatGPT Codex | Drafted the onboarding and inventory decisions for review. |
-| `docs/hardware-standard.md` | Claude and ChatGPT Codex | Claude drafted the price tables and discussion points. Codex prepared the worksheet, checked listings and totals, and drafted the recommendations. |
+| `docs/hardware-standard.md` | Claude and ChatGPT Codex | Claude drafted the tables and explanations and rechecked prices. Daiana reviewed the draft and checked the links. Codex checked prices and totals, estimated storage and merged both versions. |
 | `evidence/README.md` (M2) | Claude | Started the `demo02` test in the VM, copied the live CSV and drafted the Milestone 2 section. |
 | `BUILD-LOG.md` | ChatGPT Codex | Summarized commits, test results and the hardware estimate. |
 | `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test, updated the milestone status and added the note about running scripts. |
