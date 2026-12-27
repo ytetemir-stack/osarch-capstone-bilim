@@ -62,5 +62,5 @@ Windows licences, monitors and keyboard sets cover the 18 Windows PCs. The serve
 ## Open questions
 
 - Microsoft has academic licensing for schools. If the school qualifies, licences may cost less than the retail keys above.
-- Confirm bulk availability and the monitor price for all 18 units before ordering.
+- Confirm that Technodom can supply all 18 monitors at the promotional price of 45 990 KZT each. At the previous listed price of 66 990 KZT, the monitors would cost 1 205 820 KZT in total, raising the equipment budget by 378 000 KZT to 9 274 207 KZT.
 - The keyboard layout needs to be confirmed with the seller (Russian and Kazakh letters).
