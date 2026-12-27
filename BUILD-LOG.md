@@ -26,3 +26,7 @@ The entries describe completed work. Planned assignments are listed in the READM
 
 - Claude started `Test-BilimEmployee.ps1` for `demo02` in `win11`. A team member entered the passwords. The test ended with PASS: the Windows SID and Ubuntu UID did not change on the second run. The account already existed before this test.
 - The live inventory has two rows. Disk capacities match the VirtualBox settings (65 GiB for Windows, 28 GiB for Ubuntu). The memory visible to each OS is lower than the allocated memory (7.98 of 8 GiB for Windows, 1.6 of 2 GiB for Ubuntu).
+
+## Follow-up checks on 27 December
+
+Codex tightened the Windows folder test after the recorded demo. In PowerShell 5.1 the new check accepted the intended rules and rejected six simulated errors, including an extra user and excessive employee rights. The original screenshot covers the earlier test. The stricter check still needs a live run. Two VirtualBox inventory runs matched the saved report.

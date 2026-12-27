@@ -60,7 +60,7 @@ PowerShell uses the Windows LocalAccounts module and NTFS permissions. Bash uses
 For a live demonstration, use the following command with a fresh ID instead of running the creation command manually twice. It creates the lab accounts and keeps them for inspection.
 
 ```powershell
-.\scripts\powershell\Test-BilimEmployee.ps1 -StaffId demo02 -Ubuntu $server
+.\scripts\powershell\Test-BilimEmployee.ps1 -StaffId demo04 -Ubuntu $server
 ```
 
 The test calls the onboarding script twice. It compares the Windows SID and Linux UID, checks both staff groups and folder permissions, and verifies that a temporary Windows file survives. It removes its own test file. Record both rows and the final PASS line for the build log only after the checks succeed.
@@ -99,28 +99,18 @@ Temirlan Yermukhan explained the three design choices in his own words, ran both
 
 ## AI use
 
-ChatGPT helped turn Temirlan's explanations into English documentation.
-
 | File | Tool | Use |
 | --- | --- | --- |
-| `README.md` | ChatGPT | Structured the README, drafted the overview and suggested roles. |
-| `README.md` | Claude | Checked the Milestone 1 text against the brief and shortened it. |
-| `docs/architecture.md` | ChatGPT | Drew the network diagram and drafted the workflow. |
-| `docs/decisions.md` | ChatGPT | Outlined alternatives and helped explain trade-offs. |
-| `evidence/README.md` | ChatGPT | Suggested commands, ran an initial Ubuntu ping and summarized results. |
-| `evidence/README.md` | Claude | Compared the screenshots with the table, drafted Tamerlan's verification note, explained the limits of ping, and corrected and translated his answers. |
-| `README.md` (M2) | ChatGPT Codex | Wrote setup, commands and verification steps and updated the equipment summary. |
-| `scripts/powershell/New-BilimEmployee.ps1` | ChatGPT Codex | Drafted the two-node workflow and Windows permissions. |
-| `scripts/bash/new-employee.sh` | ChatGPT Codex | Drafted Linux account, group and home setup. |
-| `scripts/powershell/Test-BilimEmployee.ps1` | ChatGPT Codex | Wrote the repeat-run checks and tested with simulated accounts. |
-| `scripts/powershell/Get-BilimInventory.ps1` | ChatGPT Codex | Implemented live and VirtualBox collection and tested repeat writes. |
-| `evidence/inventory.csv` | ChatGPT Codex | Ran the collector against the two VirtualBox configurations. |
-| `scripts/bash/inventory.sh` | ChatGPT Codex | Implemented and ran the Linux collector. |
-| `docs/decisions.md` (M2) | ChatGPT Codex | Drafted the onboarding and inventory decisions for review. |
-| `docs/hardware-standard.md` | Claude and ChatGPT Codex | Claude drafted the tables and explanations and rechecked prices. Daiana reviewed the draft and checked the links. Codex checked prices and totals, estimated storage and merged both versions. |
-| `evidence/README.md` (M2) | Claude | Started the `demo02` test in the VM, copied the live CSV and drafted the Milestone 2 section. |
-| `BUILD-LOG.md` | ChatGPT Codex | Summarized commits, test results and the hardware estimate. |
-| `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test, updated the milestone status and added the note about running scripts. |
-| `scripts/bash/new-employee.sh`, `scripts/bash/inventory.sh` | Claude | Reviewed both scripts and ran them in a separate Ubuntu test machine (create, repeat run, refusal of an unrelated account, JSON output). No code was changed. |
-| `evidence/inventory-live.csv` | Claude | Copied the CSV that a team member collected in `win11` into the repository and checked that its SHA-256 hash matched. |
-| `evidence/README.md` (M2 access check) | Claude | Drafted the section, reviewed the screenshots, compared the inventory files and wrote the results and conclusions. |
+| `README.md` | ChatGPT, Codex, Claude | Drafted the overview, roles and demo steps, edited the English and summarized equipment costs. |
+| `docs/architecture.md` | ChatGPT | Drew the diagram and drafted the classroom workflow from Temirlan's description. |
+| `docs/decisions.md` | ChatGPT, Codex | Developed trade-offs from the team's explanations and drafted the onboarding and inventory decisions. |
+| `docs/hardware-standard.md` | Claude, Codex | Drafted and merged specifications, checked prices and calculated totals and storage. Daiana reviewed the draft and links. |
+| `scripts/powershell/New-BilimEmployee.ps1` | Codex | Drafted the SSH workflow, Windows account setup and permissions. |
+| `scripts/bash/new-employee.sh` | Codex, Claude | Codex drafted Ubuntu onboarding. Claude tested creation, retries and rejection of unrelated accounts. |
+| `scripts/powershell/Test-BilimEmployee.ps1` | Codex, Claude | Codex wrote and simulated repeat and permission checks. Claude started the original demo02 test in the VM. |
+| `scripts/powershell/Get-BilimInventory.ps1` | Codex | Implemented both collection modes and tested repeat CSV writes. |
+| `scripts/bash/inventory.sh` | Codex, Claude | Codex wrote and ran the collector. Claude checked its JSON output separately. |
+| `evidence/inventory.csv` | Codex | Collected the two VirtualBox configurations and checked repeat results. |
+| `evidence/inventory-live.csv` | Claude | Copied the team's live report and verified the file hash. |
+| `evidence/README.md` | ChatGPT, Claude | ChatGPT suggested commands and ran an initial ping. Claude checked screenshots and CSVs, edited the ping review and wrote the access findings. |
+| `BUILD-LOG.md` | Codex, Claude | Summarized commits, lab results, equipment estimates and test limitations. |

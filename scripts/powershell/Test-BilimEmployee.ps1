@@ -14,6 +14,29 @@ $folder = Join-Path $env:SystemDrive "BilimStaff\$login"
 $marker = Join-Path $folder ("repeat-" + [guid]::NewGuid().ToString('N') + '.txt')
 $token = [guid]::NewGuid().ToString('N')
 
+function Assert-BilimFolderAcl($Acl, $EmployeeSid) {
+    # Windows adds Synchronize to an Allow rule for Modify.
+    $expected = @{
+        'S-1-5-18' = 'FullControl'
+        'S-1-5-32-544' = 'FullControl'
+        $EmployeeSid.Value = 'Modify, Synchronize'
+    }
+    $rules = $Acl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier])
+    if (-not $Acl.AreAccessRulesProtected -or $rules.Count -ne 3) {
+        throw 'Expected a protected folder with exactly three rules.'
+    }
+    foreach ($rule in $rules) {
+        $sid = $rule.IdentityReference.Value
+        if (-not $expected.ContainsKey($sid) -or $rule.AccessControlType -ne 'Allow' -or
+            $rule.FileSystemRights -ne [System.Security.AccessControl.FileSystemRights]$expected[$sid] -or
+            $rule.InheritanceFlags -ne 'ContainerInherit, ObjectInherit' -or
+            $rule.PropagationFlags -ne 'None' -or $rule.IsInherited) {
+            throw "Unexpected Windows folder permissions for $sid."
+        }
+        $expected.Remove($sid)
+    }
+}
+
 function Get-EmployeeState {
     $user = Get-LocalUser -Name $login
     $members = Get-LocalGroupMember -Group 'Bilim-Staff'
@@ -21,12 +44,7 @@ function Get-EmployeeState {
         throw 'Windows account is disabled or missing from Bilim-Staff.'
     }
     $acl = Get-Acl -LiteralPath $folder
-    $rules = $acl.GetAccessRules($true, $false, [System.Security.Principal.SecurityIdentifier])
-    $employeeRules = @($rules | Where-Object { $_.IdentityReference -eq $user.SID -and
-        $_.AccessControlType -eq 'Allow' -and $_.FileSystemRights.HasFlag([System.Security.AccessControl.FileSystemRights]::Modify) })
-    if (-not $acl.AreAccessRulesProtected -or $employeeRules.Count -ne 1) {
-        throw 'Unexpected Windows folder permissions.'
-    }
+    Assert-BilimFolderAcl $acl $user.SID
     $remote = "id -u $login && id -gn $login && stat -c '%U %G %a' /home/$login"
     $result = @(ssh.exe -T $Ubuntu $remote)
     if ($LASTEXITCODE -ne 0 -or $result.Count -ne 3 -or $result[0] -notmatch '^\d+$' -or
