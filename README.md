@@ -18,7 +18,7 @@ Our goal is to give students a clean Windows setup at the start of every lesson 
 
 ## Milestone 2 · 27 December 2026
 
-The [inventory CSV](evidence/inventory.csv) lists both virtual machines using their VirtualBox settings. The live employee test for `demo02` passed on 27 December, and the [live inventory](evidence/inventory-live.csv) covers both VMs. See the [evidence](evidence/README.md). Equipment quotes and independent review are pending. See the [build log](BUILD-LOG.md), [hardware worksheet](docs/hardware-standard.md) and [design choices](docs/decisions.md).
+The [inventory CSV](evidence/inventory.csv) lists both virtual machines using their VirtualBox settings. The live employee test for `demo02` passed on 27 December, and the [live inventory](evidence/inventory-live.csv) covers both VMs. See the [evidence](evidence/README.md). The [access checks](evidence/README.md#milestone-2-access-check) cover both systems. The equipment estimate totals 8 896 207 KZT. See the [build log](BUILD-LOG.md), [hardware standard](docs/hardware-standard.md) and [design choices](docs/decisions.md).
 
 ### Run from the Windows 11 guest
 
@@ -109,7 +109,7 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `docs/decisions.md` | ChatGPT | Outlined alternatives and helped explain trade-offs. |
 | `evidence/README.md` | ChatGPT | Suggested commands, ran an initial Ubuntu ping and summarized results. |
 | `evidence/README.md` | Claude | Compared the screenshots with the table, drafted Tamerlan's verification note, explained the limits of ping, and corrected and translated his answers. |
-| `README.md` (M2) | ChatGPT Codex | Wrote setup, commands and verification steps. |
+| `README.md` (M2) | ChatGPT Codex | Wrote setup, commands and verification steps and updated the equipment summary. |
 | `scripts/powershell/New-BilimEmployee.ps1` | ChatGPT Codex | Drafted the two-node workflow and Windows permissions. |
 | `scripts/bash/new-employee.sh` | ChatGPT Codex | Drafted Linux account, group and home setup. |
 | `scripts/powershell/Test-BilimEmployee.ps1` | ChatGPT Codex | Wrote the repeat-run checks and tested with simulated accounts. |
@@ -117,9 +117,9 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `evidence/inventory.csv` | ChatGPT Codex | Ran the collector against the two VirtualBox configurations. |
 | `scripts/bash/inventory.sh` | ChatGPT Codex | Implemented and ran the Linux collector. |
 | `docs/decisions.md` (M2) | ChatGPT Codex | Drafted the onboarding and inventory decisions for review. |
-| `docs/hardware-standard.md` | ChatGPT Codex | Prepared the comparison worksheet. |
+| `docs/hardware-standard.md` | Claude and ChatGPT Codex | Claude drafted the price tables and discussion points. Codex prepared the worksheet, checked listings and totals, and drafted the recommendations. |
 | `evidence/README.md` (M2) | Claude | Started the `demo02` test in the VM, copied the live CSV and drafted the Milestone 2 section. |
-| `BUILD-LOG.md` | ChatGPT Codex | Summarized commits and recorded the scope of the tests. |
+| `BUILD-LOG.md` | ChatGPT Codex | Summarized commits, test results and the hardware estimate. |
 | `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test, updated the milestone status and added the note about running scripts. |
 | `scripts/bash/new-employee.sh`, `scripts/bash/inventory.sh` | Claude | Reviewed both scripts and ran them in a separate Ubuntu test machine (create, repeat run, refusal of an unrelated account, JSON output). No code was changed. |
 | `evidence/inventory-live.csv` | Claude | Copied the CSV that a team member collected in `win11` into the repository and checked that its SHA-256 hash matched. |
