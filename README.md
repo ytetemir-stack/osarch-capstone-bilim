@@ -104,7 +104,7 @@ Temirlan Yermukhan explained the three design choices in his own words, ran both
 | `README.md` | ChatGPT, Codex, Claude | Drafted the overview, roles and demo steps, edited the English and summarized equipment costs. |
 | `docs/architecture.md` | ChatGPT | Drew the diagram and drafted the classroom workflow from Temirlan's description. |
 | `docs/decisions.md` | ChatGPT, Codex | Developed trade-offs from the team's explanations and drafted the onboarding and inventory decisions. |
-| `docs/hardware-standard.md` | Claude, Codex | Drafted and merged specifications, checked prices and calculated totals and storage. Daiana reviewed the draft and links. |
+| `docs/hardware-standard.md` | Claude, Codex | Drafted and merged specifications, checked prices, calculated totals and storage, and edited Temirlan's workstation rationale in English. Daiana reviewed the draft and links. |
 | `scripts/powershell/New-BilimEmployee.ps1` | Codex | Drafted the SSH workflow, Windows account setup and permissions. |
 | `scripts/bash/new-employee.sh` | Codex, Claude | Codex drafted Ubuntu onboarding. Claude tested creation, retries and rejection of unrelated accounts. |
 | `scripts/powershell/Test-BilimEmployee.ps1` | Codex, Claude | Codex wrote and simulated repeat and permission checks. Claude started the original demo02 test in the VM. |
