@@ -57,7 +57,7 @@ Windows licences, monitors and keyboard sets cover the 18 Windows PCs. The serve
 
 - **Option** — a dedicated server, the [HPE ProLiant MicroServer Gen10 Plus v2 (P54654-421)](https://tookz.kz/servers/server/hpe-p54654-421/), listed at 641 009 KZT on tookz.kz on 2026-12-27.
 - **Reason for choosing the PC** — At 325 394 KZT, the desktop with mirrored storage costs 315 615 KZT (49.2%) less than the HPE's listed price. The HPE was out of stock on 27 December, so we used its price for comparison only. Given the school's limited budget and the modest workload of one 15-seat class, we could not justify the extra cost. Using the same PC model throughout the school also simplifies repairs because the machines share spare parts.
-- **When to switch** — Reconsider dedicated hardware if the school adds classrooms, stores large media files or needs remote management during an OS failure. Compare storage capacity and recovery options before purchasing.
+- **When to switch** — As enrolment grows and more classes submit work at the same time, track upload times, free disk space and service interruptions. We would switch to a dedicated server if the PC could no longer meet the school's needs for performance, storage or uptime and upgrading it could no longer meet those needs at a reasonable cost.
 
 ## Open questions
 
