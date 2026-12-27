@@ -48,6 +48,10 @@ Choose a fresh lab ID of 2–13 lowercase letters or digits starting with a lett
 
 Run the same command twice. The second run may prompt for administrator authentication again. The employee passwords, account IDs and existing files should be preserved. If one side fails, resolve the reported issue and rerun the same ID. A completed Ubuntu account can be reused if the Windows stage failed.
 
+Windows waits up to five minutes for the machine-wide onboarding mutex before checking users and the shared group. Ubuntu uses `flock` independently. Only a newly created Ubuntu account gets a password prompt. An existing account must have password status `P`. A locked (`L`), passwordless (`NP`) or unexpected status stops onboarding before the Windows changes. If initial password setup was interrupted, have an administrator review the account before retrying.
+
+If Ubuntu cannot remove the uploaded script, SSH prints a warning naming the file and returns the original onboarding status. Check the named file in the SSH user's home directory and remove it after confirming it belongs to that run.
+
 | Node | Expected account | Staff group | Private folder |
 | --- | --- | --- | --- |
 | Ubuntu | `bilim-demo01` | `bilim-staff` | `/home/bilim-demo01` (0700) |
@@ -57,7 +61,7 @@ PowerShell uses the Windows LocalAccounts module and NTFS permissions. Bash uses
 
 ### Verify the repeat run in one command
 
-For a live demonstration, use the following command with a fresh ID instead of running the creation command manually twice. It creates the lab accounts and keeps them for inspection.
+For a live demonstration, choose an unused ID and run this test once. It creates the lab accounts and keeps them for inspection.
 
 ```powershell
 .\scripts\powershell\Test-BilimEmployee.ps1 -StaffId demo04 -Ubuntu $server
@@ -76,6 +80,8 @@ From the **physical Windows host** with VirtualBox installed, run this command f
 This mode reports the configured OS profile, vCPU count, allocated RAM and total virtual disk capacity. Windows has 64 + 1 GiB and Ubuntu has 25 + 1 + 1 + 1 GiB. The collector skips optical media and counts each attached disk once, including when a snapshot is active.
 
 From **inside win11**, use the following commands to collect live OS information for comparison. This writes a separate report.
+
+The numeric `vCPU` column reports the configured count in VirtualBox mode and the online logical processors in guest mode. The CPU model name may refer to the physical host. The saved live CSV predates this column. Regenerate it inside win11 with both VMs running before comparing counts.
 
 ```powershell
 .\scripts\powershell\Get-BilimInventory.ps1 -Ubuntu $server -OutputPath .\evidence\inventory-live.csv
@@ -105,11 +111,11 @@ Temirlan Yermukhan explained the three design choices in his own words, ran both
 | `docs/architecture.md` | ChatGPT | Drew the diagram and drafted the classroom workflow from Temirlan's description. |
 | `docs/decisions.md` | ChatGPT, Codex | Developed trade-offs from the team's explanations and drafted the onboarding and inventory decisions. |
 | `docs/hardware-standard.md` | Claude, Codex | Drafted and merged specifications, checked prices, calculated totals and storage, and edited Temirlan's workstation and server explanations in English. Daiana reviewed the draft and links. |
-| `scripts/powershell/New-BilimEmployee.ps1` | Codex | Drafted the SSH workflow, Windows account setup and permissions. |
-| `scripts/bash/new-employee.sh` | Codex, Claude | Codex drafted Ubuntu onboarding. Claude tested creation, retries and rejection of unrelated accounts. |
+| `scripts/powershell/New-BilimEmployee.ps1` | Codex | Implemented the SSH workflow, Windows accounts, permissions, mutex and cleanup warning. |
+| `scripts/bash/new-employee.sh` | Codex, Claude | Codex drafted onboarding and implemented the password status checks. Claude tested creation, retries and rejection of unrelated accounts. |
 | `scripts/powershell/Test-BilimEmployee.ps1` | Codex, Claude | Codex wrote and simulated repeat and permission checks. Claude started the original demo02 test in the VM. |
-| `scripts/powershell/Get-BilimInventory.ps1` | Codex | Implemented both collection modes and tested repeat CSV writes. |
-| `scripts/bash/inventory.sh` | Codex, Claude | Codex wrote and ran the collector. Claude checked its JSON output separately. |
+| `scripts/powershell/Get-BilimInventory.ps1` | Codex | Implemented both collection modes, added vCPU counts and tested repeat CSV writes. |
+| `scripts/bash/inventory.sh` | Codex, Claude | Codex wrote and ran the collector including the online processor count. Claude checked the original JSON output separately. |
 | `evidence/inventory.csv` | Codex | Collected the two VirtualBox configurations and checked repeat results. |
 | `evidence/inventory-live.csv` | Claude | Copied the team's live report and verified the file hash. |
 | `evidence/README.md` | ChatGPT, Claude | ChatGPT suggested commands and ran an initial ping. Claude checked screenshots and CSVs, edited the ping review and wrote the access findings. |

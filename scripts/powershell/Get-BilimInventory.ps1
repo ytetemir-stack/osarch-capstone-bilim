@@ -36,6 +36,7 @@ function Get-VirtualBoxRecord([string]$Name) {
     [pscustomobject]@{
         VM = $Name
         CPU = "$($settings.cpus) vCPU"
+        vCPU = [int]$settings.cpus
         RAM_GiB = [int]$settings.memory / 1024
         Disk_GiB = $capacityMiB / 1024
         OS = $settings.ostype
@@ -58,6 +59,7 @@ if ($FromVirtualBox) {
     $windows = [pscustomobject]@{
         Hostname = $env:COMPUTERNAME
         CPU = $cpu.Trim()
+        vCPU = (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
         RAM_GiB = [math]::Round($os.TotalVisibleMemorySize / 1MB, 2)
         Disk_GiB = [math]::Round($disk / 1GB, 2)
         OS = "$($os.Caption) $($os.Version)"
@@ -69,7 +71,7 @@ if ($FromVirtualBox) {
     if (@($linux).Count -ne 1 -or -not $linux.Hostname) { throw 'Expected one named Ubuntu record.' }
 }
 foreach ($machine in @($windows, $linux)) {
-    if (-not $machine.CPU -or -not $machine.OS -or
+    if (-not $machine.CPU -or -not $machine.OS -or $machine.vCPU -notmatch '^[1-9][0-9]*$' -or
         $machine.RAM_GiB -le 0 -or $machine.Disk_GiB -le 0) {
         throw 'Incomplete inventory. Check both machines.'
     }

@@ -30,3 +30,12 @@ The entries describe completed work. Planned assignments are listed in the READM
 ## Follow-up checks on 27 December
 
 Codex tightened the Windows folder test after the recorded demo. In PowerShell 5.1 the new check accepted the intended rules and rejected six simulated errors, including an extra user and excessive employee rights. The original screenshot covers the earlier test. The stricter check still needs a live run. Two VirtualBox inventory runs matched the saved report.
+
+### Onboarding and inventory changes
+
+Temirlan proposed serializing the Windows workflow, treating new and locked accounts separately and reporting vCPU counts. Codex implemented those changes and a cleanup warning, then ran these checks.
+
+- Two PowerShell 5.1 processes ran simulated work sequentially under the same mutex. An exception released the lock.
+- On Ubuntu, simulated account commands covered a new user and existing users with statuses P, L, NP and unknown. Only a new user reached the password prompt. Simulated cleanup failures warned and preserved exit codes 0 and 7.
+- Two [VirtualBox reports](evidence/inventory.csv) showed 4 vCPUs for win11 and 2 for Ubuntu. A separate integration check used the physical Windows host and Ubuntu over SSH. Ubuntu reported 2 online processors.
+- The revised workflow still needs a two-guest run. Capture a fresh repeat test and regenerate the live CSV from win11. Earlier screenshots and the saved live CSV document the previous version.
