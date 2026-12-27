@@ -40,3 +40,19 @@ Recorded on 27 December 2026. The clock in the `win11` VM showed the evening of 
 The live report shows the memory visible to each OS, which is lower than the memory allocated in VirtualBox.
 
 **AI use:** Claude started the `demo02` test in the VM, copied the live CSV to this repository, checked that its SHA-256 hash matched the original and drafted this section. A team member entered the passwords and took the screenshot. The live inventory was collected by a team member before that.
+
+## Milestone 2 access check
+
+Temirlan Yermukhan ran the commands in the VMs. Claude (an AI tool) reviewed the screenshots at Tamerlan Issayev's request on 27 December 2026.
+
+| Check as `bilim-demo02` | Expected | Result | Evidence |
+| --- | --- | --- | --- |
+| Create a file in its own Windows folder | Allowed | Allowed: `access-check.txt` (4 bytes) is listed | [Windows](m2-windows-access-check.png) |
+| Open the Windows folder of `bilim-demo03` | Access denied | Access to the path is denied | [Windows](m2-windows-access-check.png) |
+| List `/home/bilim-demo03` on Ubuntu | Permission denied | Permission denied | [Ubuntu](m2-ubuntu-access-check.png) |
+
+The [onboarding screenshot](m2-onboarding-demo03.png) shows that `bilim-demo03` was created as a separate employee: Ubuntu UID `1002` in the `bilim-staff` group with home mode `700`, and an enabled Windows account with a SID ending in `-1004` and Modify access to its own folder.
+
+These checks show that `bilim-demo02` could use its own Windows folder, could not open the Windows folder of `bilim-demo03`, and could not list its home folder on Ubuntu. They do not show the reverse direction (`demo03` opening the `demo02` folders), and they do not cover writing to another user's folder or what an administrator can access.
+
+The memory and disk table above matches `inventory.csv` and `inventory-live.csv`.
