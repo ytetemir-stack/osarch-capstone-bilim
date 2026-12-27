@@ -123,3 +123,4 @@ ChatGPT helped turn Temirlan's explanations into English documentation.
 | `BUILD-LOG.md`, `README.md` (M2) | Claude | Recorded the 27 December test, updated the milestone status and added the note about running scripts. |
 | `scripts/bash/new-employee.sh`, `scripts/bash/inventory.sh` | Claude | Reviewed both scripts and ran them in a separate Ubuntu test machine (create, repeat run, refusal of an unrelated account, JSON output). No code was changed. |
 | `evidence/inventory-live.csv` | Claude | Copied the CSV that a team member collected in `win11` into the repository and checked that its SHA-256 hash matched. |
+| `evidence/README.md` (M2 access check) | Claude | Drafted the section, reviewed the screenshots, compared the inventory files and wrote the results and conclusions. |

@@ -11,6 +11,7 @@ The entries describe completed work. Planned assignments are listed in the READM
 | 11 | 2026-12-15 | Temirlan Yermukhan with ChatGPT | Added an automated repeat-run check and collected the two VM configurations with PowerShell 5.1. | [Inventory](evidence/inventory.csv) |
 | 12 | 2026-12-27 | Temirlan Yermukhan with Claude | Ran the repeat-run test for `demo02` on both VMs (PASS) and compared the live inventory with the VirtualBox settings. | [Evidence](evidence/README.md), [screenshot](evidence/test-demo02-pass.png), [live CSV](evidence/inventory-live.csv) |
 | 12 | 2026-12-27 | Temirlan Yermukhan | Created `bilim-demo03` on Windows and Ubuntu. As `bilim-demo02`, created a file in its own Windows folder and confirmed that both systems denied access to the contents of the `bilim-demo03` folder. | [Onboarding](evidence/m2-onboarding-demo03.png), [Windows](evidence/m2-windows-access-check.png), [Ubuntu](evidence/m2-ubuntu-access-check.png) |
+| 12 | 2026-12-27 | Tamerlan Issayev with Claude | Added the access check review. Claude reviewed the screenshots and compared both inventory files. | [Evidence](evidence/README.md) |
 
 ## Preliminary checks on 15 December
 
